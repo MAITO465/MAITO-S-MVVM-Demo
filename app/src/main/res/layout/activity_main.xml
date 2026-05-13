@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5F5F5"
+    tools:context=".ui.MainActivity">
+
+    <!-- Section Saisie des données (Design unique Maito) -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="15dp"
+        app:cardElevation="6dp"
+        android:layout_marginBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/etTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Titre de votre note"
+                android:background="@android:color/transparent"
+                android:padding="8dp"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#212121" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEEEEE"
+                android:layout_marginVertical="8dp" />
+
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contenu de la note..."
+                android:background="@android:color/transparent"
+                android:padding="8dp"
+                android:minLines="3"
+                android:gravity="top"
+                android:textSize="16sp"
+                android:textColor="#424242" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Barre d'actions (Correction de l'erreur android:gap) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Ajouter"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#1B5E20"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/btnDeleteAll"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Vider tout"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:textColor="#B71C1C" />
+    </LinearLayout>
+
+    <!-- Titre de la section liste -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mes Notes Enregistrées"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#9E9E9E"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp"
+        android:textAllCaps="true" />
+
+    <!-- Liste dynamique des notes -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="vertical"
+        tools:listitem="@layout/item_maito_note" />
+
+</LinearLayout>
